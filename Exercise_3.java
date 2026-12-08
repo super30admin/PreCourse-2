@@ -1,3 +1,5 @@
+// Time Complexity: O(n), where n is the number of nodes in the linked list.
+// Space Complexity: O(1), because only slow and fast pointers are used.
 class LinkedList 
 { 
     Node head; // head of linked list 
@@ -18,8 +20,22 @@ class LinkedList
    //Complete this function
     void printMiddle() 
     { 
-        //Write your code here
-	//Implement using Fast and slow pointers
+        // Initialize slow and fast pointers at the head.
+        Node slow_ptr = head; 
+        Node fast_ptr = head; 
+  
+        // Check that the linked list is not empty.
+        if (head != null) 
+        { 
+            // Move slow by one node and fast by two nodes.
+            while (fast_ptr != null && fast_ptr.next != null) 
+            { 
+                fast_ptr = fast_ptr.next.next; 
+                slow_ptr = slow_ptr.next; 
+            } 
+            // At the end, slow points to the middle node.
+            System.out.println("The middle element is [" + slow_ptr.data + "] \n"); 
+        } 
     } 
   
     public void push(int new_data) 
